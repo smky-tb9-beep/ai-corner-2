@@ -232,14 +232,14 @@
   }
 
   // Cover gallery: 3 rows of real thumbnails, each row doubled so a -50% CSS drift loops seamlessly.
-  // Built once (the 3 AM reload refreshes it); small 320 px thumbnails, so it is light on Wi-Fi and memory.
+  // Built once (the 3 AM reload refreshes it); 640 px thumbnails (sd, stepping down to hq if missing) so they stay sharp on large screens.
   (function buildGallery() {
     const ids = [...new Set(VIDS.filter(v => !v.course).map(v => v.thumb || v.id))];
     let s = Math.floor(Date.now() / 864e5); const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
     const per = 7, rows = [0, 1, 2].map(r => ids.slice(r * per, r * per + per)).filter(r => r.length);
     $("#gallery").innerHTML = rows.map(r => {
-      const imgs = r.map(id => `<img alt="" decoding="async" src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg">`).join("");
+      const imgs = r.map(id => `<img alt="" decoding="async" src="https://i.ytimg.com/vi/${esc(id)}/sddefault.jpg" onload="__thumb(this)" onerror="this.onerror=null;this.src=this.src.replace('sddefault','hqdefault')">`).join("");
       return `<div class="g-row">${imgs}${imgs}</div>`;
     }).join("");
   })();
