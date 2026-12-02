@@ -231,12 +231,27 @@
     return order[day % order.length];
   }
 
-  // Cover: today's video as one photo with its title (online only).
+  // Cover gallery: 3 rows of real thumbnails, each row doubled so a -50% CSS drift loops seamlessly.
+  // Built once (the 3 AM reload refreshes it); small 320 px thumbnails, so it is light on Wi-Fi and memory.
+  (function buildGallery() {
+    const ids = [...new Set(VIDS.filter(v => !v.course).map(v => v.thumb || v.id))];
+    let s = Math.floor(Date.now() / 864e5); const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    const per = 7, rows = [0, 1, 2].map(r => ids.slice(r * per, r * per + per)).filter(r => r.length);
+    $("#gallery").innerHTML = rows.map(r => {
+      const imgs = r.map(id => `<img alt="" decoding="async" src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg">`).join("");
+      return `<div class="g-row">${imgs}${imgs}</div>`;
+    }).join("");
+  })();
+
+  // Cover: today's video as a card at the bottom; tapping it plays that video (online only).
   function showIdleStill() {
     const v = navigator.onLine ? videoOfDay(VIDS) : null;
-    $("#nowPlaying").innerHTML = v ? `<span class="photo">${thumbImg(v, "maxres")}</span>
-      <span class="kicker">Today's video</span><b class="today-t">${esc(v.title)}</b>
-      <span class="meta"><bdi>${esc(v.channel)}</bdi> · ${fmtDur(v.mins)}</span>` : "";
+    $("#gallery").classList.toggle("off", !navigator.onLine);
+    $("#nowPlaying").innerHTML = v ? `<button class="today" data-vid="${esc(v.id)}" data-cat-of="${esc(v.cat)}"><span class="today-img">${thumbImg(v, "mq")}<span class="today-play">${UI.playfill}</span></span>
+      <span class="today-txt"><span class="kicker">Today's video</span><b class="today-t">${esc(v.title)}</b>
+      <span class="meta"><bdi>${esc(v.channel)}</bdi> · ${fmtDur(v.mins)}</span></span>
+      <span class="today-go">${UI.fwd}</span></button>` : "";
   }
 
   // ---------------------------------------------------------------- HOME
@@ -532,7 +547,7 @@
   document.addEventListener("click", e => {
     if (busy || !window.SFX) return;
     if (e.target.closest("#powerBtn, #quit")) { if (e.target.closest("#powerBtn, #quitNo")) SFX.play("tap"); return; }
-    if (screen === "idle") { if (!dragged) SFX.play("begin"); return; }
+    if (screen === "idle") { if (!dragged && e.target.closest("#tapStart, .today")) SFX.play("begin"); return; }
     const t = e.target.closest("button, #prHit");
     if (!t || t.disabled) return;
     SFX.play(t.dataset.vid || t.dataset.cat ? "open" : ["idle", "home", "chapter"].includes(t.dataset.act) ? "back" : "tap");
@@ -541,7 +556,7 @@
     if (e.target.closest("#powerBtn")) { openQuit(); return; }
     if (e.target.closest("#quit")) { if (e.target.closest("#quitNo") || e.target === quitEl) closeQuit(); return; }
     const t = e.target.closest("[data-cat],[data-vid],[data-act],[data-ep]");
-    if (screen === "idle" && !busy) { if (dragged) return; go("home", renderHome); return; }
+    if (screen === "idle") { if (busy || dragged) return; if (e.target.closest("#tapStart")) { go("home", renderHome); return; } if (!t || !t.dataset.vid) return; }
     if (!t || busy || dragged) return;   // a swipe along a shelf is not a tap on a video
     if (t.dataset.ep !== undefined) playEp(+t.dataset.ep);
     else if (t.dataset.cat) goChapter(t.dataset.cat);

@@ -19,18 +19,19 @@
 <body>
 
 <!-- ============ COVER (idle) ============ -->
-<section id="idle" class="screen" aria-label="Touch anywhere to begin">
+<section id="idle" class="screen" aria-label="Start screen">
   <header class="mast">
-    <span class="mast-t" data-title></span>
+    <span class="mast-t"><i class="dot"></i><span data-title></span></span>
     <span class="mast-r"><span class="clock" id="clock"></span>
       <button class="power" id="powerBtn" aria-label="Close the app"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></span>
   </header>
   <div class="cover">
     <p class="dateline" id="dateline" data-fade></p>
     <h1 class="cover-h" id="idleHead"></h1>
+    <button class="tap" id="tapStart" data-fade><span>Tap to start</span><span class="tap-go"><span class="ui" data-ui="fwd"></span></span></button>
+    <div class="gallery" id="gallery" aria-hidden="true"></div>
     <div class="cover-today" id="nowPlaying" data-fade></div>
   </div>
-  <footer class="cover-foot" data-fade><span>Touch anywhere to begin</span><span class="ui" data-ui="fwd"></span></footer>
 </section>
 
 <!-- ============ CONTENTS (home) ============ -->
@@ -59,8 +60,7 @@
   </header>
   <div class="scroller" id="chScroll">
     <div class="page-head ch-head" data-fade>
-      <span class="ch-no" id="chNo"></span>
-      <h2 class="display" id="chTitle"></h2>
+      <div class="ch-title"><span class="ch-no" id="chNo"></span><h2 class="display" id="chTitle"></h2></div>
       <p class="ch-desc" id="chDesc"></p>
       <p class="meta" id="chStats"></p>
     </div>
