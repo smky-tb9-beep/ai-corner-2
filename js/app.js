@@ -248,7 +248,7 @@
   function showIdleStill() {
     const v = navigator.onLine ? videoOfDay(VIDS) : null;
     $("#gallery").classList.toggle("off", !navigator.onLine);
-    $("#nowPlaying").innerHTML = v ? `<button class="today" data-vid="${esc(v.id)}" data-cat-of="${esc(v.cat)}"><span class="today-img">${thumbImg(v, "sd")}<span class="today-play">${UI.playfill}</span></span>
+    $("#nowPlaying").innerHTML = v ? `<button class="today" data-vid="${esc(v.id)}" data-cat-of="${esc(v.cat)}"><span class="today-img">${thumbImg(v, "maxres")}<span class="today-play">${UI.playfill}</span></span>
       <span class="today-txt"><span class="kicker">Today's video</span><b class="today-t">${esc(v.title)}</b>
       <span class="meta"><bdi>${esc(v.channel)}</bdi> · ${fmtDur(v.mins)}</span></span>
       <span class="today-go">${UI.fwd}</span></button>` : "";
