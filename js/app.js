@@ -303,7 +303,7 @@
     </button>`;
   const rowHtml = v => `
     <button class="vrow" data-row data-vid="${esc(v.id)}">
-      <span class="thumb">${thumbImg(v, "mq")}<span class="dur">${fmtDur(v.mins)}</span></span>
+      <span class="thumb">${thumbImg(v, "maxres")}<span class="dur">${fmtDur(v.mins)}</span></span>
       <span class="vbody"><span class="vt">${esc(v.title)}</span>
         <span class="meta">${metaLine(v)}</span>
         <span class="tags">${dateLine(v)}${newTag(v)}${courseTag(v)}</span></span>
