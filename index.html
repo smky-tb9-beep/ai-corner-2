@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#F6F3EC">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/app.css?v=2">
+<link rel="stylesheet" href="css/app.css?v=3">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
     <p class="dateline" id="dateline" data-fade></p>
     <h1 class="cover-h" id="idleHead"></h1>
     <button class="tap" id="tapStart" data-fade><span>Tap to start</span><span class="tap-go"><span class="ui" data-ui="fwd"></span></span></button>
-    <div class="gallery" id="gallery" aria-hidden="true"></div>
+    <div class="gallery" id="gallery"></div>
     <div class="cover-today" id="nowPlaying" data-fade></div>
   </div>
 </section>
@@ -38,7 +38,7 @@
 <section id="home" class="screen">
   <header class="bar">
     <button class="back" data-act="idle"><span class="ui" data-ui="back"></span><span>Cover</span></button>
-    <span class="bar-t" data-title></span>
+    <span class="mast-r"><span class="bar-t" data-title></span><button class="power" aria-label="Close the app"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></span>
   </header>
   <div class="scroller" id="homeScroll">
     <div class="offline" id="offline"><b>You're offline.</b> Only videos saved on this standee are available.</div>
@@ -56,7 +56,7 @@
 <section id="chapter" class="screen">
   <header class="bar">
     <button class="back" data-act="home"><span class="ui" data-ui="back"></span><span>Contents</span></button>
-    <span class="bar-t" id="chCount"></span>
+    <span class="mast-r"><span class="bar-t" id="chCount"></span><button class="power" aria-label="Close the app"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></span>
   </header>
   <div class="scroller" id="chScroll">
     <div class="page-head ch-head" data-fade>
@@ -72,7 +72,7 @@
 <section id="player" class="screen">
   <header class="bar">
     <button class="back" data-act="chapter"><span class="ui" data-ui="back"></span><span id="pCrumb"></span></button>
-    <span class="meta" id="pPos"></span>
+    <span class="mast-r"><span class="meta" id="pPos"></span><button class="power" aria-label="Close the app"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></span>
   </header>
   <div class="stage" id="stage">
     <div id="ytPlayer"></div>
@@ -140,6 +140,6 @@
 <script src="lib/gsap.min.js"></script>
 <script src="lib/qrcode.min.js"></script>
 <script src="js/sfx.js"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

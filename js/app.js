@@ -186,8 +186,8 @@
 
   function tickClock() {
     const d = new Date();
-    $("#clock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    $("#dateline").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    $("#clock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" });
+    $("#dateline").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
   }
 
   function startIdle() {
@@ -232,14 +232,14 @@
   }
 
   // Cover gallery: 3 rows of real thumbnails, each row doubled so a -50% CSS drift loops seamlessly.
-  // Built once (the 3 AM reload refreshes it); 640 px thumbnails (sd, stepping down to hq if missing) so they stay sharp on large screens.
+  // Tapping a thumbnail plays that video. Built once (the 3 AM reload refreshes it); 640 px thumbnails (sd, stepping down to hq if missing) so they stay sharp on large screens.
   (function buildGallery() {
-    const ids = [...new Set(VIDS.filter(v => !v.course).map(v => v.thumb || v.id))];
+    const ids = VIDS.filter(v => !v.course);
     let s = Math.floor(Date.now() / 864e5); const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
     const per = 7, rows = [0, 1, 2].map(r => ids.slice(r * per, r * per + per)).filter(r => r.length);
     $("#gallery").innerHTML = rows.map(r => {
-      const imgs = r.map(id => `<img alt="" decoding="async" src="https://i.ytimg.com/vi/${esc(id)}/sddefault.jpg" onload="__thumb(this)" onerror="this.onerror=null;this.src=this.src.replace('sddefault','hqdefault')">`).join("");
+      const imgs = r.map(v => `<img alt="${esc(v.title)}" role="button" data-vid="${esc(v.id)}" data-cat-of="${esc(v.cat)}" decoding="async" src="https://i.ytimg.com/vi/${esc(v.thumb || v.id)}/sddefault.jpg" onload="__thumb(this)" onerror="this.onerror=null;this.src=this.src.replace('sddefault','hqdefault')">`).join("");
       return `<div class="g-row">${imgs}${imgs}</div>`;
     }).join("");
   })();
@@ -546,14 +546,14 @@
   // Touch sounds: start screen = "begin", opening a chapter or video = "open", going back = "back", anything else = "tap".
   document.addEventListener("click", e => {
     if (busy || !window.SFX) return;
-    if (e.target.closest("#powerBtn, #quit")) { if (e.target.closest("#powerBtn, #quitNo")) SFX.play("tap"); return; }
-    if (screen === "idle") { if (!dragged && e.target.closest("#tapStart, .today")) SFX.play("begin"); return; }
+    if (e.target.closest(".power, #quit")) { if (e.target.closest(".power, #quitNo")) SFX.play("tap"); return; }
+    if (screen === "idle") { if (!dragged && e.target.closest("#tapStart, .today, .g-row img")) SFX.play("begin"); return; }
     const t = e.target.closest("button, #prHit");
     if (!t || t.disabled) return;
     SFX.play(t.dataset.vid || t.dataset.cat ? "open" : ["idle", "home", "chapter"].includes(t.dataset.act) ? "back" : "tap");
   }, true);
   document.addEventListener("click", e => {
-    if (e.target.closest("#powerBtn")) { openQuit(); return; }
+    if (e.target.closest(".power")) { openQuit(); return; }
     if (e.target.closest("#quit")) { if (e.target.closest("#quitNo") || e.target === quitEl) closeQuit(); return; }
     const t = e.target.closest("[data-cat],[data-vid],[data-act],[data-ep]");
     if (screen === "idle") { if (busy || dragged) return; if (e.target.closest("#tapStart")) { go("home", renderHome); return; } if (!t || !t.dataset.vid) return; }
