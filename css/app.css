@@ -65,6 +65,8 @@ ol { list-style: none; }
 /* text block on top, today's picture fading into the paper behind/below it, the video card pinned at the bottom */
 .cover { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: calc(6 * var(--u)) var(--pad) calc(7 * var(--u)); }
 .cover > * { position: relative; z-index: 1; }
+/* PACA logo in the empty space right of the headline; beside the short first line so the orange word below never reaches it */
+.cover > .cover-logo { position: absolute; top: calc(4 * var(--u)); right: var(--pad); width: calc(20 * var(--u)); height: calc(20 * var(--u)); object-fit: contain; }
 .dateline { font-size: calc(2.6 * var(--u)); color: var(--mute); }
 .cover-h { font-family: var(--serif); font-weight: 400; font-size: calc(12 * var(--u)); line-height: 1; letter-spacing: -.02em; margin-top: calc(2.6 * var(--u)); white-space: nowrap; }
 .cover-h span:first-child { display: block; }
